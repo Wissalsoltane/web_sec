@@ -11,7 +11,7 @@
 <body data-mode="{{ $mode }}">
 
     <nav class="navbar">
-        <div class="navbar-title">🛡️ Laravel Security Lab</div>
+        <div class="navbar-title"> Laravel Security Lab</div>
         <div class="nav-links">
             <a href="/?mode=vuln" class="{{ $mode == 'vuln' ? 'active-vuln' : '' }}">🚨 Vulnérable</a>
             <a href="/?mode=secure" class="{{ $mode == 'secure' ? 'active-secure' : '' }}">✅ Sécurisé</a>
@@ -39,9 +39,9 @@
 
         <div class="attack-buttons">
             <span>Tests rapides :</span>
-            <button type="button" class="btn-attack" onclick="testPopup()">💬 Pop-up (Alerte)</button>
-            <button type="button" class="btn-attack" onclick="testDefacement()">☠️ Defacement (Hacked)</button>
-            <button type="button" class="btn-attack" onclick="testRedirect()">🔄 Redirection</button>
+            <button type="button" class="btn-attack" onclick="testPopup()"> Pop-up (Alerte)</button>
+            <button type="button" class="btn-attack" onclick="testDefacement()"> Defacement (Hacked)</button>
+            <button type="button" class="btn-attack" onclick="testRedirect()"> Redirection</button>
         </div>
 
         @if(isset($query) && $query !== '')
