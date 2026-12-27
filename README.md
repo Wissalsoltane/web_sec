@@ -1,58 +1,114 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel XSS Security Lab
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Project Overview
 
-## About Laravel
+Laravel XSS Security Lab is an educational web application developed using the Laravel framework to demonstrate Cross-Site Scripting (XSS) vulnerabilities and understand how they can be prevented.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The application provides two modes: a vulnerable mode and a secure mode, allowing users to compare unsafe and safe handling of user input.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This project is designed for cybersecurity learning and practical web security demonstrations.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 2. Features
 
-## Learning Laravel
+### Vulnerable Mode
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Accepts user input through a search form.
+- Displays user input as raw HTML.
+- Demonstrates how an attacker can inject malicious HTML or JavaScript.
+- Includes practical XSS demonstrations:
+  - Alert Popup.
+  - Website Defacement.
+  - Browser Redirection.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Secure Mode
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Displays user input as plain text using Laravel's automatic HTML escaping.
+- Prevents injected HTML and JavaScript from being interpreted by the browser.
+- Demonstrates a safer approach to handling user input.
 
-## Agentic Development
+### Security Components
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Custom Security Headers Middleware.
+- Content Security Policy (CSP) configuration.
+- Protection-related HTTP security headers.
 
-```bash
-composer require laravel/boost --dev
+**Note:** The Security Headers middleware is implemented but is not currently enabled in the application configuration.
 
-php artisan boost:install
+## 3. Technologies Used
+
+- PHP 8.3+
+- Laravel 13
+- HTML5
+- CSS3
+- JavaScript
+- Blade Template Engine
+- SQLite
+- Laragon
+
+## 4. Requirements
+
+Make sure the following tools are installed before running the project:
+
+- Windows 10 or later.
+- Laragon with PHP 8.3 or later.
+- Composer.
+- SQLite PHP extensions (`pdo_sqlite` and `sqlite3`).
+
+## 5. Installation and Setup
+
+### Step 1: Get the Project
+
+Clone or extract the project into Laragon's `www` directory.
+
+Example:
+
+```text
+C:\laragon\www\laravel-xss-lab
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Step 2: Run the Setup Script
 
-## Contributing
+1. Open Laragon.
+2. Open Laragon Terminal.
+3. Navigate to the project directory:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cd C:\laragon\www\laravel-xss-lab
+```
 
-## Code of Conduct
+4. Run the setup script:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+setup.bat
+```
 
-## Security Vulnerabilities
+### Automatic Setup
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The setup script automatically performs the following tasks:
 
-## License
+- Installs Laravel dependencies using `composer install`.
+- Creates the `.env` file from `.env.example` if it does not exist.
+- Creates the SQLite database file.
+- Generates the Laravel application key.
+- Clears cached configuration.
+- Runs database migrations.
+- Starts the Laravel development server.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Note:** The script does not overwrite an existing `.env` file or replace an existing application key.
+
+### Step 3: Open the Application
+
+Once the server starts, open your browser and visit:
+
+http://127.0.0.1:8000
+
+To stop the server, press `Ctrl + C` in the terminal.
+
+## 6. How to Use the Application
+
+1. Open the application in your browser.
+2. Select **Vulnerable** to demonstrate XSS behavior.
+3. Enter normal text or use the demonstration buttons.
+4. Observe how injected content is interpreted by the browser.
+5. Select **Secure** to compare the protected behavior.
+6. Repeat the same tests and observe how the input is displayed as plain text.
